@@ -1,0 +1,48 @@
+<div class="relative flex flex-col h-screen w-full bg-gray-100 overflow-hidden" *ngIf="isMessagingRoute()">
+  <!-- Header (fixed on top) -->
+  <div class="bg-blue-100 shadow fixed top-0 left-0 w-full z-50">
+    <app-user-header></app-user-header>
+  </div>
+
+  <!-- Main Content with top margin for header -->
+  <div class="flex flex-1 mt-[64px]">
+    <div class="flex-1 w-full">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="bg-yellow-100 text-center" *ngIf="hideFooter()">
+    <app-user-footer></app-user-footer>
+  </div>
+</div>
+
+<!-- Layout for all other routes -->
+<div class="min-h-screen flex flex-col" *ngIf="!isMessagingRoute()">
+  <!-- Header (fixed on top) -->
+  <div class="bg-blue-100 shadow fixed top-0 left-0 w-full z-50">
+    <app-user-header></app-user-header>
+  </div>
+
+  <!-- Spacer for fixed header height -->
+  <div class="h-[64px]"></div>
+
+  <!-- Sidebar (fixed, scrollable) -->
+  <ng-container *ngIf="showSidebar()">
+    <div class="fixed top-[64px] left-0 h-[calc(100vh-64px)] w-[220px] bg-slate-200 overflow-y-auto z-40 border-r border-slate-300 hidden lg:block">
+      <app-user-sidebar></app-user-sidebar>
+    </div>
+  </ng-container>
+
+  <!-- Main Content (margin only if sidebar is shown) -->
+  <div
+    [ngClass]="showSidebar() ? 'lg:ml-[220px]' : ''"
+    class="flex-1 bg-yellow-100 transition-all duration-300">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Footer -->
+  <div class="bg-yellow-100 text-center  z-99 " *ngIf="hideFooter()">
+    <app-user-footer></app-user-footer>
+  </div>
+</div>
